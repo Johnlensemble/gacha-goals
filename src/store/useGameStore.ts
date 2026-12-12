@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import { breakDownGoal } from '../ai/breakDownGoal';
 import { CAPSULE_TOTAL, Goal, QuickAction, Task } from './types';
 
 export type GameData = {
@@ -20,6 +21,7 @@ export type GameActions = {
   renameQuickAction(id: string, title: string): void;
   deleteQuickAction(id: string): void;
   tapQuickAction(id: string): void;
+  applyBreakdown(goalId: string): Promise<number>;
   rollCapsule(rng?: () => number): number | null;
   resetAll(): void;
 };
@@ -128,6 +130,17 @@ export const useGameStore = create<GameState>()(
             coins: s.coins + 1,
           };
         });
+      },
+
+      async applyBreakdown(goalId) {
+        const goal = get().goals.find((g) => g.id === goalId);
+        if (!goal) return 0;
+        const titles = await breakDownGoal(goal);
+        let added = 0;
+        for (const title of titles) {
+          if (get().addTask(goalId, title)) added++;
+        }
+        return added;
       },
 
       rollCapsule(rng = Math.random) {
