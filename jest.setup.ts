@@ -9,3 +9,7 @@ jest.mock('@shopify/react-native-skia', () => {
     { get: (target: any, prop: string) => (prop in target ? target[prop] : Stub) },
   );
 });
+
+jest.mock('react-native-safe-area-context', () =>
+  require('react-native-safe-area-context/jest/mock').default,
+);

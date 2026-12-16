@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 export const theme = {
   bg: '#ecdcc4',
   card: '#f3e8d0',
@@ -10,6 +12,6 @@ export const theme = {
   textMuted: '#8a6a4c',
   glass: '#dfdfd3',
   glassShine: '#efeee6',
-  heading: 'Georgia',
+  heading: Platform.select({ ios: 'Georgia', default: 'serif' }) as string,
   accentBlue: '#1a73e8',
 } as const;
