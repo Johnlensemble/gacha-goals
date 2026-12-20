@@ -13,3 +13,13 @@ jest.mock('@shopify/react-native-skia', () => {
 jest.mock('react-native-safe-area-context', () =>
   require('react-native-safe-area-context/jest/mock').default,
 );
+
+jest.mock('expo-audio', () => ({
+  createAudioPlayer: () => ({
+    loop: false,
+    volume: 1,
+    play() {},
+    pause() {},
+    seekTo: async () => {},
+  }),
+}));
