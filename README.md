@@ -30,3 +30,5 @@ npm run typecheck
 - `src/ai/breakDownGoal.ts` **the AI seam**: today it returns a fixed split; replace
   its body with a model call and nothing else needs to change
 - `docs/superpowers/` the design and implementation plan
+
+<img width="844" height="1266" alt="image" src="https://github.com/user-attachments/assets/61277aea-7b45-4af6-ad56-2068f3ee26e9" />
