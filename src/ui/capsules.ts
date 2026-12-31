@@ -1,13 +1,10 @@
-export type CapsuleStyle = { color: string; accent: string };
+/** Decorative pastel capsule colours; each is a two-piece shell (lighter top, deeper bottom). */
+export type Tint = { top: string; bottom: string };
 
-const PALETTE: CapsuleStyle[] = [
-  { color: '#7c9a6e', accent: '#5f7d52' }, // green
-  { color: '#d9a03c', accent: '#b27f25' }, // orange
-  { color: '#d4849b', accent: '#b0647b' }, // pink
-  { color: '#a98bd0', accent: '#8567b3' }, // purple
-  { color: '#7fa6c8', accent: '#5c85a8' }, // blue
+export const TINTS: Tint[] = [
+  { top: '#e3b3ba', bottom: '#cf929c' }, // dusty pink
+  { top: '#b9d1e6', bottom: '#97b7d1' }, // powder blue
+  { top: '#ecc27a', bottom: '#d5a554' }, // amber
+  { top: '#c9b9e2', bottom: '#aa98cb' }, // lavender
+  { top: '#b8cfae', bottom: '#97b58c' }, // sage
 ];
-
-export function capsuleStyle(id: number): CapsuleStyle {
-  return PALETTE[((id % PALETTE.length) + PALETTE.length) % PALETTE.length];
-}
